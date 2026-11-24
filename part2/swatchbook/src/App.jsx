@@ -7,9 +7,24 @@ const App = () => {
     { id: '3', name: 'Rust', hex: '#b5542d' }
   ])
 
+  const [newName, setNewName] = useState('')
+  const [newHex, setNewHex] = useState('')
+
+  const handleNewName = (event) => {
+    setNewName(event.target.value)
+  }
+  const handleNewHex = (event) => {
+    setNewHex(event.target.value)
+  }
+
   return (
     <div>
       <h2>Swatchbook</h2>
+      <form>
+        Name: <input onChange={handleNewName} value={newName}/>
+        Hex: <input onChange={handleNewHex} value={newHex}/>
+      </form>
+      <div>Preview: {newName} {newHex}</div>
       <ul>
         {swatches.map(swatch => 
           <li key={swatch.id}>{swatch.name} {swatch.hex}</li>
