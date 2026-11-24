@@ -7,6 +7,8 @@ const App = () => {
     { id: '3', name: 'Rust', hex: '#b5542d' }
   ])
 
+  console.log(swatches)
+
   const [newName, setNewName] = useState('')
   const [newHex, setNewHex] = useState('')
 
@@ -17,12 +19,25 @@ const App = () => {
     setNewHex(event.target.value)
   }
 
+  const addSwatch = (event) => {
+    event.preventDefault()
+    const swatchObject = {
+      id: String(swatches.length + 1),
+      name: newName,
+      hex: newHex
+    }
+    setSwatches(swatches.concat(swatchObject))
+    setNewName('')
+    setNewHex('')
+  }
+
   return (
     <div>
       <h2>Swatchbook</h2>
-      <form>
+      <form onSubmit={addSwatch}>
         Name: <input onChange={handleNewName} value={newName}/>
         Hex: <input onChange={handleNewHex} value={newHex}/>
+        <button type="submit">add</button>
       </form>
       <div>Preview: {newName} {newHex}</div>
       <ul>
