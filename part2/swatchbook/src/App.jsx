@@ -11,6 +11,7 @@ const App = () => {
 
   const [newName, setNewName] = useState('')
   const [newHex, setNewHex] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
 
   const handleNewName = (event) => {
     setNewName(event.target.value)
@@ -21,14 +22,27 @@ const App = () => {
 
   const addSwatch = (event) => {
     event.preventDefault()
+    const name = newName.trim()
+    const hex = newHex.trim()
+
+    if (!name) {
+      setErrorMessage('The name cannot be empty')
+      return
+    }
+
+    if (!hex) {
+      setErrorMessage('The hex cannot be empty')
+      return
+    }
+
     const swatchObject = {
-      id: String(swatches.length + 1),
-      name: newName,
-      hex: newHex
+      id: String(swatches.length + 1), name, hex
     }
     setSwatches(swatches.concat(swatchObject))
     setNewName('')
     setNewHex('')
+    setErrorMessage('')
+    
   }
 
   return (
@@ -39,6 +53,7 @@ const App = () => {
         Hex: <input onChange={handleNewHex} value={newHex}/>
         <button type="submit">add</button>
       </form>
+      <div>{errorMessage}</div>
       <div>Preview: {newName} {newHex}</div>
       <ul>
         {swatches.map(swatch => 
