@@ -1,9 +1,20 @@
-import {useState} from 'react'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
 import Note from './components/Note'
 
-const App = (props) => {
-  const [notes, setNotes] = useState(props.notes)
+const App = () => {
+  const [notes, setNotes] = useState([])
   const [newNote, setNewNote] = useState('')
+
+  useEffect(() => {
+    console.log('effect')
+    axios
+      .get('http://localhost:3001/notes')
+      .then(response => {
+        console.log('promise fulfilled')
+        setNotes(response.data)
+      })
+  }, [])
 
   const handleNoteChange = (event) => {
     console.log(event.target.value)
@@ -28,6 +39,8 @@ const App = (props) => {
     ? notes
     : notes.filter(note => note.important === true)
 
+  console.log('render', notes.length, 'notes')
+  
   return (
     <div>
       <h1>Notes</h1>

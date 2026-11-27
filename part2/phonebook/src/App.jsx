@@ -15,7 +15,6 @@ const App = () => {
   const [newSearch, setNewSearch] = useState('')
 
   const handleSearchChange = (event) => {
-    console.log(event.target.value)
     setNewSearch(event.target.value)
   }
 
@@ -26,12 +25,10 @@ const App = () => {
     )
 
   const handlePersonChange = (event) => {
-    console.log(event.target.value)
     setNewName(event.target.value)
   }
 
   const handleNumberChange = (event) => {
-    console.log(event.target.value)
     setNewNumber(event.target.value)
   }
 
@@ -63,7 +60,6 @@ const App = () => {
     setNewName('')
   }
 
-  console.log('Current people', persons)
   return (
     <div>
       <h2>Phonebook</h2>
