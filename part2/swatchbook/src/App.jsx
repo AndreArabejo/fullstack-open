@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import SwatchForm from './components/SwatchForm'
+import Search from './components/Search'
+import SwatchList from './components/SwatchList'
 
 const App = () => {
   const [swatches, setSwatches] = useState([
@@ -75,20 +78,21 @@ const App = () => {
   return (
     <div>
       <h2>Swatchbook</h2>
-      <form onSubmit={addSwatch}>
-        Name: <input onChange={handleNewName} value={newName}/>
-        Hex: <input onChange={handleNewHex} value={newHex}/>
-        <button type="submit">add</button>
-      </form>
-      <div>{errorMessage}</div>
-      <div>Preview: {newName} {newHex}</div>
-      Search: <input onChange={handleSearch} value={search}></input>
-      <p>Showing {shown.length} of {swatches.length}</p>
-      <ul>
-        {shown.map(swatch => 
-          <li key={swatch.id}>{swatch.name} {swatch.hex}</li>
-        )}
-      </ul>
+      <SwatchForm 
+        addSwatch={addSwatch}
+        handleNewName={handleNewName}
+        nameValue={newName}
+        handleNewHex={handleNewHex}
+        hexValue={newHex}
+        errorMessage={errorMessage}
+      />
+      <Search 
+        handleSearch={handleSearch} 
+        searchKey={search} 
+        shown={shown} 
+        swatches={swatches}
+      />
+      <SwatchList shown={shown}/>
     </div>
   )
 
