@@ -9,9 +9,20 @@ const App = () => {
 
   console.log(swatches)
 
+  const [search, setSearch] = useState('')
   const [newName, setNewName] = useState('')
   const [newHex, setNewHex] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
+
+  const shown = search.trim() === ''
+    ? swatches
+    : swatches.filter(swatch => 
+      swatch.name.toLowerCase().includes(search.trim().toLowerCase())
+    )
+
+  const handleSearch = (event) => {
+    setSearch(event.target.value)
+  }
 
   const handleNewName = (event) => {
     setNewName(event.target.value)
@@ -71,8 +82,10 @@ const App = () => {
       </form>
       <div>{errorMessage}</div>
       <div>Preview: {newName} {newHex}</div>
+      Search: <input onChange={handleSearch} value={search}></input>
+      <p>Showing {shown.length} of {swatches.length}</p>
       <ul>
-        {swatches.map(swatch => 
+        {shown.map(swatch => 
           <li key={swatch.id}>{swatch.name} {swatch.hex}</li>
         )}
       </ul>
