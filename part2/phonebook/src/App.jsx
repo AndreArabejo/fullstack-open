@@ -38,7 +38,16 @@ const App = () => {
   const addPerson = (event) => {
     event.preventDefault()
     const trimmedName = newName.trim()
+    const trimmedNumber = newNumber.trim()
 
+    //if name is empty
+    if (trimmedName === '') {
+      return alert('Name cannot be empty')
+    }
+    //if number is empty
+    if (trimmedNumber === '') {
+      return alert('Number cannot be empty')
+    }
     //If name exists, return
     if (persons.some(p => p.name.toLowerCase() === trimmedName.toLowerCase())) {
       return alert(`${trimmedName} is already added to phonebook`)
@@ -46,13 +55,13 @@ const App = () => {
 
     const personObject = {
       name: trimmedName,
-      number: newNumber.trim(),
+      number: trimmedNumber,
       id: String(persons.length + 1)
     }
     setPersons(persons.concat(personObject))
     setNewNumber('')
     setNewName('')
-    }
+  }
 
   console.log('Current people', persons)
   return (
