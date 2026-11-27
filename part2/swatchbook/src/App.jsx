@@ -27,6 +27,7 @@ const App = () => {
     const existing = swatches.find(
       swatch => swatch.hex.toLowerCase() === hex.toLowerCase()
     )
+    const formatCheck = /^#[0-9a-f]{6}$/i.test(hex)
 
     if (!name) {
       setErrorMessage('The name cannot be empty')
@@ -40,6 +41,11 @@ const App = () => {
 
     if (existing) {
       setErrorMessage(`${hex} is already saved as ${existing.name}`)
+      return
+    }
+
+    if (!formatCheck) {
+      setErrorMessage('Hex must look like #b5542d')
       return
     }
 
