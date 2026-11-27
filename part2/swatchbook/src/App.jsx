@@ -24,6 +24,9 @@ const App = () => {
     event.preventDefault()
     const name = newName.trim()
     const hex = newHex.trim()
+    const existing = swatches.find(
+      swatch => swatch.hex.toLowerCase() === hex.toLowerCase()
+    )
 
     if (!name) {
       setErrorMessage('The name cannot be empty')
@@ -35,8 +38,15 @@ const App = () => {
       return
     }
 
+    if (existing) {
+      setErrorMessage(`${hex} is already saved as ${existing.name}`)
+      return
+    }
+
     const swatchObject = {
-      id: String(swatches.length + 1), name, hex
+      id: String(swatches.length + 1), 
+      name, 
+      hex
     }
     setSwatches(swatches.concat(swatchObject))
     setNewName('')
