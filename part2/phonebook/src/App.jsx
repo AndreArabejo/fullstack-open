@@ -46,7 +46,8 @@ const App = () => {
 
     const personObject = {
       name: trimmedName,
-      number: newNumber.trim()
+      number: newNumber.trim(),
+      id: String(persons.length + 1)
     }
     setPersons(persons.concat(personObject))
     setNewNumber('')
