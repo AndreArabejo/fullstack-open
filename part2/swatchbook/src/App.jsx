@@ -81,14 +81,14 @@ const App = () => {
       <SwatchForm 
         addSwatch={addSwatch}
         handleNewName={handleNewName}
-        nameValue={newName}
+        newName={newName}
         handleNewHex={handleNewHex}
-        hexValue={newHex}
+        newHex={newHex}
         errorMessage={errorMessage}
       />
       <Search 
         handleSearch={handleSearch} 
-        searchKey={search} 
+        search={search} 
         shown={shown} 
         swatches={swatches}
       />
