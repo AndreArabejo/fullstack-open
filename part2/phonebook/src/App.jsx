@@ -15,7 +15,7 @@ const App = () => {
     axios
       .get('http://localhost:3001/persons')
       .then(response => {
-        console.log('promise unfulfilled')
+        console.log('promise fulfilled')
         setPersons(response.data)
       })
   }, [])
@@ -65,6 +65,8 @@ const App = () => {
     setNewNumber('')
     setNewName('')
   }
+
+  console.log('render', persons.length)
 
   return (
     <div>
