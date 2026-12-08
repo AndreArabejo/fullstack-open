@@ -61,7 +61,7 @@ const App = () => {
       number: trimmedNumber
     }
     personService
-      .create()
+      .create(personObject)
       .then(response => {
         setPersons(persons.concat(response.data))
         setNewNumber('')
