@@ -58,12 +58,15 @@ const App = () => {
 
     const personObject = {
       name: trimmedName,
-      number: trimmedNumber,
-      id: String(persons.length + 1)
+      number: trimmedNumber
     }
-    setPersons(persons.concat(personObject))
-    setNewNumber('')
-    setNewName('')
+    axios
+      .post('http://localhost:3001/persons', personObject)
+      .then(response => {
+        setPersons(persons.concat(response.data))
+        setNewNumber('')
+        setNewName('')
+      })
   }
 
   console.log('render', persons.length)
