@@ -69,6 +69,18 @@ const App = () => {
       })
   }
 
+  const handleDelete = (id) => {
+    const person = persons.find(p => p.id === id)
+    
+    if (window.confirm(`Delete ${person.name}?`)) {
+      personService
+        .remove(id)
+        .then(() => {
+          setPersons(persons.filter(p => p.id !== id))
+        })
+    }
+  }
+
   console.log('render', persons.length)
 
   return (
@@ -83,7 +95,7 @@ const App = () => {
           handleNumberChange={handleNumberChange}
         />
       <h2>Numbers</h2>
-      <Persons shown={shown}/>
+      <Persons shown={shown} handleDelete={handleDelete}/>
     </div>
   )
 }
