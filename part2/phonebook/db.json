@@ -3,7 +3,7 @@
     {
       "id": "2",
       "name": "Ada Lovelace",
-      "number": "39-44-5323523"
+      "number": "111"
     },
     {
       "id": "3",
@@ -17,8 +17,8 @@
     },
     {
       "name": "Andre Arabejo",
-      "number": "6703126529",
-      "id": "qZ0lTjNZ9Y0"
+      "number": "111",
+      "id": "Ze_bzU03E7U"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
