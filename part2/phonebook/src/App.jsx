@@ -42,6 +42,9 @@ const App = () => {
     event.preventDefault()
     const trimmedName = newName.trim()
     const trimmedNumber = newNumber.trim()
+    const existing = persons.find(
+      p => p.name.toLowerCase() === trimmedName.toLowerCase()
+    )
 
     //if name is empty
     if (trimmedName === '') {
@@ -52,8 +55,19 @@ const App = () => {
       return alert('Number cannot be empty')
     }
     //If name exists, return
-    if (persons.some(p => p.name.toLowerCase() === trimmedName.toLowerCase())) {
-      return alert(`${trimmedName} is already added to phonebook`)
+    if (existing) {
+      if (window.confirm(`${trimmedName} is already added to phonebook, replace old number with a new one?`)) {
+        const changedPerson = {...existing, number: trimmedNumber}
+      
+      personService
+        .update(existing.id, changedPerson)
+        .then(response => {
+          setPersons(persons.map(p => p.id === existing.id ? response.data : p))
+          setNewName('')
+          setNewNumber('')
+        })
+      }
+      return
     }
 
     const personObject = {

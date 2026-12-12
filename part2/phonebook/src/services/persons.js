@@ -14,4 +14,8 @@ const remove = (personId) => {
     return axios.delete(baseUrl + '/' + personId)
 }
 
-export default { getAll, remove, create }
+const update = (id, changedPerson) => {
+    return axios.put(`${baseUrl}/${id}`, changedPerson)
+}
+
+export default { getAll, remove, create, update }
