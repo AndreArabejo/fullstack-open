@@ -1,3 +1,6 @@
+// NEXT: Sunday, sketch the practice app map in FigJam, 
+// then build the first piece. Phonebook done through 2.15.
+
 import { useState, useEffect } from 'react'
 import personService from './services/persons'
 import Filter from './components/Filter'
