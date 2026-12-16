@@ -7,14 +7,14 @@ const App = () => {
     console.log('clicked')
   }
 
-  const claim = () => {
-    console.log('claimed ' + name)
+  const claim = (design) => {
+    console.log('claimed ' + design)
   }
 
   return (
     <div>
       <h1>Flash</h1>
-      <Piece1 handleClick={handleClick} claim={claim}/>
+      <Piece1 name={name} handleClick={handleClick} claim={claim}/>
     </div>
     
   )
