@@ -1,7 +1,6 @@
-const Piece1 = ({ name, handleClick, claim }) => {
+const Piece1 = ({ name, claim }) => {
     return (
         <>
-            <button onClick={handleClick}>Click</button>
             <button onClick={() => claim(name)}>Click</button>
         </>
     )

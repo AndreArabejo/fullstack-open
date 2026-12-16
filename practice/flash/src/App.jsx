@@ -1,11 +1,10 @@
 import Piece1 from './Piece1'
+import Flashcard from './Flashcard'
 
 const App = () => {
-  const name = 'swallow'
-
-  const handleClick = () => {
-    console.log('clicked')
-  }
+  const name = ['swallow', 'dagger', 'anchor']
+  const style = ['traditional', 'neo', 'geometric']
+  const price = [120, 150, 170]
 
   const claim = (design) => {
     console.log('claimed ' + design)
@@ -14,7 +13,9 @@ const App = () => {
   return (
     <div>
       <h1>Flash</h1>
-      <Piece1 name={name} handleClick={handleClick} claim={claim}/>
+      <Flashcard name={name[0]} style={style[0]} price={price[0]} claim={claim}/>
+      <Flashcard name={name[1]} style={style[1]} price={price[1]} claim={claim}/>
+      <Flashcard name={name[2]} style={style[2]} price={price[2]} claim={claim}/>
     </div>
     
   )
