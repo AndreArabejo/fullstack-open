@@ -1,6 +1,7 @@
 import Sheet from './Sheet'
 import Booking from './Booking'
 import Available from './Available'
+import Lookup from './Lookup'
 
 
 const App = () => {
@@ -10,6 +11,7 @@ const App = () => {
 
   return (
     <div>
+      <Lookup />
       <h1>Flash</h1>
       <Available />
       <Sheet />
