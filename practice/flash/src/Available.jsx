@@ -6,7 +6,7 @@ const Available = () => {
     ]
 
     const availableDesigns = designs.filter(d => d.available === true)
-    const designId2 = designs.find(d => d.id === 2)
+    const designId2 = designs.find(d => d.id === '2')
     const claimStatus = designs.some(d => d.available) ? '' : 'All claimed'
 
     return (
@@ -17,7 +17,7 @@ const Available = () => {
                 <li key={d.id}>{d.name}</li>
             )}
 
-            <h2>{designId2}</h2>
+            <h2>{designId2.name}</h2>
         </>
     )
 }
