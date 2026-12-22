@@ -2,6 +2,7 @@ import Sheet from './Sheet'
 import Booking from './Booking'
 import Available from './Available'
 import Lookup from './Lookup'
+import Warmup from './Warmup'
 
 
 const App = () => {
@@ -17,6 +18,9 @@ const App = () => {
       <Sheet />
       <div>
         <Booking />
+      </div>
+      <div>
+        <Warmup />
       </div>
     </div>
     
