@@ -1,4 +1,4 @@
-# Skill map: Part 2
+# Skill map: Part 2 and CSS
 
 Read upward from a stalled node to find the JavaScript primitive underneath it.
 
@@ -28,6 +28,13 @@ flowchart TD
   F5 --> FB["[ ] Tattoo flash board"]
   F6 --> FB
   FB --> E2["[ ] 2e styles"]
+  subgraph CSS["CSS layout"]
+    C1["[ ] CSS 1: cascade, custom properties, clamp"]
+    C2["[ ] CSS 2: Flexbox, Grid, overflow, stacking"]
+  end
+
+  C1 --> C2
+  C2 --> BOSS
   E2 --> SUB["[ ] Submit Part 2"]
   SUB --> BOSS{{"Boss battle: Part 2"}}
 ```
@@ -35,8 +42,8 @@ flowchart TD
 | Mark | Meaning |
 |---|---|
 | `[ ]` | Not closed |
-| `[A]` | Bronze-A: held from blank in one context. Next session resumes at the second. |
-| `[B]` | Bronze-B: held in both contexts, but the push, rating or explanation is missing |
+| `[A]` | Bronze-A: held from blank in one context (or, for CSS, one kind of stress). Next session resumes at the second. |
+| `[B]` | Bronze-B: held in both, but the push, rating or explanation is missing |
 | `[~]` | Bronze: closed |
 | `[!]` | Closed, but failed a later cold check. Returns as a warm-up. |
 | `[★]` | Gold: held cold on a later day in a new situation, with my model written in `MODELS.md` |
