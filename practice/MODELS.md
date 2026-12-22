@@ -1,6 +1,6 @@
 # Models
 
-My own explanations, written by me when a node reaches `[★] Gold`. Five lines at most. Read before every session.
+My own explanations. Writing one is the last step that makes a node `[★] Gold`. Five lines at most. Read before every session.
 
 Nothing is Gold yet.
 

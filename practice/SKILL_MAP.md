@@ -29,12 +29,12 @@ flowchart TD
   F6 --> FB
   FB --> E2["[ ] 2e styles"]
   subgraph CSS["CSS layout"]
-    C1["[ ] CSS 1: cascade, custom properties, clamp"]
-    C2["[ ] CSS 2: Flexbox, Grid, overflow, stacking"]
+    CSS1["[ ] CSS 1: cascade, custom properties, clamp"]
+    CSS2["[ ] CSS 2: Flexbox, Grid, overflow, stacking"]
   end
 
-  C1 --> C2
-  C2 --> BOSS
+  CSS1 --> CSS2
+  CSS2 --> BOSS
   E2 --> SUB["[ ] Submit Part 2"]
   SUB --> BOSS{{"Boss battle: Part 2"}}
 ```
@@ -45,7 +45,7 @@ flowchart TD
 | `[A]` | Bronze-A: held from blank in one context (or, for CSS, one kind of stress). Next session resumes at the second. |
 | `[B]` | Bronze-B: held in both, but the push, rating or explanation is missing |
 | `[~]` | Bronze: closed |
-| `[!]` | Closed, but failed a later cold check. Returns as a warm-up. |
+| `[!]` | Shaky: failed a cold check, or rated `C3` and was wrong. Returns as a warm-up. Goes back to `[~]` after one clean cold check on a later day. |
 | `[★]` | Gold: held cold on a later day in a new situation, with my model written in `MODELS.md` |
 
 The marks are a study aid. The database decides what is closed.
