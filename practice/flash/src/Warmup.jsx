@@ -1,3 +1,5 @@
+// NEXT: {fn} in JSX hands over the function, not its result. Show Yes/No from tradArtist.available.
+
 const ArtistSearch = () => {
     const tattooArtists = [
         {id:'1', name: 'Josh', available: true, style: 'geometric'},
@@ -14,10 +16,6 @@ const ArtistSearch = () => {
         a => a.style === 'traditional'
     )
 
-    const checkTradAvailability = (tradArtist) => {
-        return tradArtist.some(a => a.available) ? 'Yes' : 'No'
-    }
-
     return (
         <div>
             <h1>Our Artists</h1>
@@ -25,7 +23,8 @@ const ArtistSearch = () => {
             {availableArtists.map(a => <li key={a.id}>{a.name}</li>)}
             <h2>Feature of the Week: Our trad artist</h2>
             <h3>{tradArtist.name}</h3>
-            <p>Is {tradArtist.name} available? {checkTradAvailability}</p>
+            <p>Is {tradArtist.name} available? {tattooArtists.some(t => t.style === 'traditional' && t.available) ? 'Yes' : 'No'}
+            </p>
         </div>
     )
 }
